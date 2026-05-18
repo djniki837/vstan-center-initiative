@@ -10,6 +10,7 @@ const navLinks = [
   { href: "#services", label: "Услуги" },
   { href: "#news", label: "Новости" },
   { href: "#faq", label: "Вопросы и ответы" },
+  { href: "#donate", label: "Помочь" },
   { href: "#gratitude", label: "Благодарности" },
   { href: "#contacts", label: "Контакты" },
 ];
@@ -115,9 +116,34 @@ const news = [
   },
 ];
 
+const DONATE_AMOUNTS = [300, 500, 1000, 2000, 5000];
+
+const REQUISITES = [
+  { label: "Получатель", value: "АНО «Центр социальной адаптации, реабилитации и реинтеграции «Встань»" },
+  { label: "ИНН", value: "0000000000" },
+  { label: "КПП", value: "000000000" },
+  { label: "Расчётный счёт", value: "40703810000000000000" },
+  { label: "Банк", value: "ПАО Сбербанк" },
+  { label: "БИК", value: "044525225" },
+  { label: "Корр. счёт", value: "30101810400000000225" },
+  { label: "Назначение платежа", value: "Добровольное пожертвование" },
+];
+
 export default function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [donateAmount, setDonateAmount] = useState(1000);
+  const [customAmount, setCustomAmount] = useState("");
+  const [donateTab, setDonateTab] = useState<"card" | "bank">("card");
+  const [copied, setCopied] = useState<string | null>(null);
+
+  const finalAmount = customAmount ? Number(customAmount) : donateAmount;
+
+  const copyToClipboard = (text: string, key: string) => {
+    navigator.clipboard.writeText(text);
+    setCopied(key);
+    setTimeout(() => setCopied(null), 1500);
+  };
 
   return (
     <div className="min-h-screen texture-bg font-body">
@@ -348,6 +374,145 @@ export default function Index() {
                     <p className="text-[#5a3e28] font-body leading-relaxed text-sm border-t border-[#f5ebe0] pt-4">{a}</p>
                   </div>
                 )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DONATE */}
+      <section id="donate" className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <span className="text-xs font-semibold tracking-widest text-[#c0614a] uppercase font-body">Поддержать центр</span>
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#3d2414] mt-3">
+              Помочь нам — значит<br/>
+              <em className="italic text-[#c0614a]">помочь им</em>
+            </h2>
+            <p className="text-[#7a5840] mt-4 max-w-xl mx-auto font-body">
+              Ваше пожертвование идёт напрямую на помощь людям — жильё, питание, консультации специалистов и программы реабилитации.
+            </p>
+          </div>
+
+          <div className="bg-[#fdf8f3] rounded-3xl border border-[#e8d5c0] overflow-hidden shadow-sm">
+            {/* Tabs */}
+            <div className="flex border-b border-[#e8d5c0]">
+              <button
+                onClick={() => setDonateTab("card")}
+                className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-body font-semibold transition-colors ${donateTab === "card" ? "bg-white text-[#c0614a] border-b-2 border-[#c0614a]" : "text-[#7a5840] hover:text-[#3d2414]"}`}
+              >
+                <Icon name="CreditCard" size={16} />
+                Онлайн-оплата
+              </button>
+              <button
+                onClick={() => setDonateTab("bank")}
+                className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-body font-semibold transition-colors ${donateTab === "bank" ? "bg-white text-[#c0614a] border-b-2 border-[#c0614a]" : "text-[#7a5840] hover:text-[#3d2414]"}`}
+              >
+                <Icon name="Building2" size={16} />
+                Банковский перевод
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8">
+              {donateTab === "card" ? (
+                <div className="grid lg:grid-cols-2 gap-8 items-start">
+                  <div>
+                    <p className="text-sm font-body font-semibold text-[#7a5840] uppercase tracking-wide mb-4">Выберите сумму</p>
+                    <div className="flex flex-wrap gap-3 mb-4">
+                      {DONATE_AMOUNTS.map((a) => (
+                        <button
+                          key={a}
+                          onClick={() => { setDonateAmount(a); setCustomAmount(""); }}
+                          className={`px-5 py-2.5 rounded-full text-sm font-body font-semibold border-2 transition-all ${
+                            donateAmount === a && !customAmount
+                              ? "bg-[#c0614a] border-[#c0614a] text-white shadow-md"
+                              : "border-[#e8d5c0] text-[#5a3e28] hover:border-[#c0614a]"
+                          }`}
+                        >
+                          {a.toLocaleString("ru")} ₽
+                        </button>
+                      ))}
+                    </div>
+                    <div>
+                      <label className="text-xs font-body font-semibold text-[#7a5840] uppercase tracking-wide mb-1 block">Или введите свою сумму</label>
+                      <div className="relative">
+                        <input
+                          type="number"
+                          min="10"
+                          placeholder="Любая сумма"
+                          value={customAmount}
+                          onChange={(e) => { setCustomAmount(e.target.value); }}
+                          className="w-full border border-[#e8d5c0] bg-white rounded-xl px-4 py-3 pr-10 text-sm font-body text-[#3d2414] placeholder:text-[#b0906e] focus:outline-none focus:ring-2 focus:ring-[#c0614a]/30 focus:border-[#c0614a]"
+                        />
+                        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#b0906e] font-body text-sm">₽</span>
+                      </div>
+                    </div>
+                    <div className="mt-4 bg-[#f5ebe0] rounded-xl p-4 flex gap-3">
+                      <Icon name="Info" size={16} className="text-[#c0614a] flex-shrink-0 mt-0.5" />
+                      <p className="text-xs text-[#7a5840] font-body leading-relaxed">
+                        На <strong className="text-[#3d2414]">{(finalAmount || 0).toLocaleString("ru")} ₽</strong> можно купить продукты питания на неделю для одного подопечного центра.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-4">
+                    <div className="bg-white rounded-2xl border border-[#e8d5c0] p-5">
+                      <div className="text-xs font-body text-[#7a5840] mb-1">Итого к оплате</div>
+                      <div className="font-display text-4xl font-semibold text-[#c0614a]">{(finalAmount || 0).toLocaleString("ru")} ₽</div>
+                    </div>
+                    <button className="w-full bg-[#c0614a] hover:bg-[#a8503b] text-white font-body font-semibold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 text-base shadow-md">
+                      <Icon name="Heart" size={18} />
+                      Пожертвовать {(finalAmount || 0).toLocaleString("ru")} ₽
+                    </button>
+                    <div className="flex items-center justify-center gap-4 text-xs text-[#b0906e] font-body">
+                      <span className="flex items-center gap-1"><Icon name="Lock" size={12} /> Безопасная оплата</span>
+                      <span className="flex items-center gap-1"><Icon name="ShieldCheck" size={12} /> SSL-шифрование</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-sm font-body text-[#5a3e28] mb-6">
+                    Переведите пожертвование напрямую на расчётный счёт организации. Скопируйте реквизиты и используйте их в интернет-банке.
+                  </p>
+                  <div className="space-y-3">
+                    {REQUISITES.map(({ label, value }) => (
+                      <div key={label} className="flex items-start justify-between gap-4 bg-white rounded-xl border border-[#e8d5c0] px-4 py-3">
+                        <div className="min-w-0">
+                          <div className="text-xs text-[#7a5840] font-body">{label}</div>
+                          <div className="text-sm font-body font-medium text-[#3d2414] break-words">{value}</div>
+                        </div>
+                        <button
+                          onClick={() => copyToClipboard(value, label)}
+                          className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#f5ebe0] hover:bg-[#e8d5c0] flex items-center justify-center transition-colors"
+                          title="Скопировать"
+                        >
+                          <Icon name={copied === label ? "Check" : "Copy"} size={14} className={copied === label ? "text-[#5a7a62]" : "text-[#c0614a]"} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-5 bg-[#f5ebe0] rounded-xl p-4 flex gap-3">
+                    <Icon name="Info" size={16} className="text-[#c0614a] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-[#7a5840] font-body leading-relaxed">
+                      После перевода вы можете прислать подтверждение платежа на <strong className="text-[#3d2414]">info@vstan-center.ru</strong> — мы отправим официальное письмо о принятии пожертвования.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Impact stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+            {[
+              { amount: "300 ₽", desc: "продукты на день" },
+              { amount: "500 ₽", desc: "консультация психолога" },
+              { amount: "1 000 ₽", desc: "неделя питания" },
+              { amount: "5 000 ₽", desc: "месяц программы" },
+            ].map(({ amount, desc }) => (
+              <div key={amount} className="text-center bg-[#fdf8f3] rounded-2xl border border-[#e8d5c0] p-4">
+                <div className="font-display text-2xl font-semibold text-[#c0614a]">{amount}</div>
+                <div className="text-xs text-[#7a5840] font-body mt-1">{desc}</div>
               </div>
             ))}
           </div>
