@@ -120,12 +120,12 @@ const DONATE_AMOUNTS = [300, 500, 1000, 2000, 5000];
 
 const REQUISITES = [
   { label: "Получатель", value: "АНО «Центр социальной адаптации, реабилитации и реинтеграции «Встань»" },
-  { label: "ИНН", value: "0000000000" },
-  { label: "КПП", value: "000000000" },
-  { label: "Расчётный счёт", value: "40703810000000000000" },
-  { label: "Банк", value: "ПАО Сбербанк" },
-  { label: "БИК", value: "044525225" },
-  { label: "Корр. счёт", value: "30101810400000000225" },
+  { label: "ИНН", value: "5902075998" },
+  { label: "КПП", value: "590201001" },
+  { label: "Расчётный счёт", value: "407038107291900000324" },
+  { label: "Банк", value: "Филиал «Нижегородский» АО «Альфа-Банк»" },
+  { label: "БИК", value: "042202824" },
+  { label: "Корр. счёт", value: "30101810200000000824" },
   { label: "Назначение платежа", value: "Добровольное пожертвование" },
 ];
 
@@ -573,9 +573,9 @@ export default function Index() {
               </p>
               <div className="space-y-5">
                 {[
-                  { icon: "Phone", label: "Телефон", value: "+7 (000) 000-00-00" },
-                  { icon: "Mail", label: "Электронная почта", value: "info@vstan-center.ru" },
-                  { icon: "MapPin", label: "Адрес", value: "г. Москва, ул. Примерная, д. 1" },
+                  { icon: "Phone", label: "Телефон", value: "+7 (967) 546-86-31" },
+                  { icon: "Mail", label: "Электронная почта", value: "vstan59@yandex.ru" },
+                  { icon: "MapPin", label: "Адрес", value: "г. Пермь, ул. Ленина, д. 50, оф. 52" },
                   { icon: "Clock", label: "Режим работы", value: "Пн–Пт: 9:00–18:00, Сб: 10:00–15:00" },
                 ].map(({ icon, label, value }) => (
                   <div key={label} className="flex items-start gap-4">
